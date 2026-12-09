@@ -116,7 +116,7 @@ checks: ## Runs basic checks along with unit and integration tests
 	basic-checks unit-test integration-test
 
 .PHONY: basic-checks
-basic-checks: check-go-version license references trailing-spaces linter check-help-docs check-metrics-doc filename-spaces check-swagger ## Performs basic checks like license, trailing spaces and linter
+basic-checks: check-go-version license references trailing-spaces install-platform linter check-help-docs check-metrics-doc filename-spaces check-swagger ## Performs basic checks like license, trailing spaces and linter
 
 
 .PHONY: desk-checks
@@ -142,6 +142,10 @@ license: ## Check for license headers
 .PHONY: trailing-spaces
 trailing-spaces: ## Check for trailing spaces
 	@scripts/check_trailingspaces.sh
+
+.PHONY: install-platform
+install-platform: ## Check platform selection in install-fabric.sh and bootstrap.sh
+	@scripts/check_install_platform.sh
 
 .PHONY: gotools
 gotools: gotools-install ## Install go tools

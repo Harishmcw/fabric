@@ -39,7 +39,7 @@ jobs:
           - image: fabric-windows-latest
             target: windows
             arch: amd64
-          - image: fabric-windows-latest
+          - image: windows-11-arm
             target: windows
             arch: arm64
     runs-on: ubuntu-24.04

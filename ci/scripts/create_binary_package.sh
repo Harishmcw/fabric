@@ -17,7 +17,7 @@ cp sampleconfig/*yaml "release/${TARGET}/config"
 
 cd "release/${TARGET}"
 if [[ "$TARGET" == windows-* ]]; then
-    for FILE in bin/*; do mv $FILE $FILE.exe; done
+    for FILE in bin/*; do [[ "$FILE" == *.exe ]] || mv $FILE $FILE.exe; done
 fi
 
 # Trim the semrev 'v' from the start of the RELEASE attribute
