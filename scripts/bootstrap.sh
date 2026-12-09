@@ -12,9 +12,9 @@ CA_VERSION=1.5.17
 
 REGISTRY=${FABRIC_DOCKER_REGISTRY:-docker.io/hyperledger}
 
-OS=$(uname -s|tr '[:upper:]' '[:lower:]'|sed -e 's/mingw64_nt.*/windows/' -e 's/msys_nt.*/windows/')
+OS=$(uname -s|tr '[:upper:]' '[:lower:]'|sed -e 's/mingw64_nt.*/windows/' -e 's/msys_nt.*/windows/' -e 's/cygwin_nt.*/windows/')
 ARCH=$(uname -m | sed 's/x86_64/amd64/g' | sed 's/aarch64/arm64/g')
-# Git Bash and MSYS2 run as x64 on Windows ARM64 and report x86_64 from uname -m,
+# Git Bash, MSYS2 and Cygwin run as x64 on Windows ARM64 and report x86_64 from uname -m,
 # but append -ARM64 to uname -s
 if [[ "${OS}" == "windows" && "$(uname -s)" == *-ARM64 ]]; then
     ARCH=arm64

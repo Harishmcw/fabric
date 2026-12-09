@@ -74,6 +74,8 @@ for script in install-fabric.sh bootstrap.sh; do
     check "${script}" MINGW64_NT-10.0-26100 aarch64 "" 0 fabric-windows-arm64 fabric-ca-windows-amd64
     check "${script}" MSYS_NT-10.0-26100-ARM64 x86_64 "" 0 fabric-windows-arm64 fabric-ca-windows-amd64
     check "${script}" MSYS_NT-10.0-26100 aarch64 "" 0 fabric-windows-arm64 fabric-ca-windows-amd64
+    check "${script}" CYGWIN_NT-10.0-19045 x86_64 "" 0 fabric-windows-amd64 fabric-ca-windows-amd64
+    check "${script}" CYGWIN_NT-10.0-26100-ARM64 x86_64 "" 0 fabric-windows-arm64 fabric-ca-windows-amd64
     # release without a windows-arm64 asset falls back to windows-amd64
     check "${script}" MINGW64_NT-10.0-26100-ARM64 x86_64 fabric-windows-arm64 0 fabric-windows-arm64 fabric-windows-amd64 fabric-ca-windows-amd64
     # failed downloads exit non-zero
